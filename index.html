@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALESPROXX V.1 - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Memanggil library Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>SALESPROXX V.1</h1>
+        <p class="subtitle">Integrated Sales Management System</p>
+
+        <!-- Bagian Login -->
+        <div id="auth-section">
+            <h2>Login</h2>
+            <input type="email" id="email" placeholder="Email">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">Masuk</button>
+            <p class="text-small">Belum punya akun? <a href="#" onclick="toggleRegister()">Daftar di sini</a></p>
+        </div>
+
+        <!-- Bagian Daftar (Tersembunyi awalnya) -->
+        <div id="register-section" style="display: none;">
+            <h2>Daftar Akun Baru</h2>
+            <input type="text" id="fullname" placeholder="Nama Lengkap">
+            <input type="email" id="reg-email" placeholder="Email">
+            <input type="password" id="reg-password" placeholder="Password">
+            <button onclick="register()">Daftar</button>
+            <p class="text-small">Sudah punya akun? <a href="#" onclick="toggleRegister()">Login di sini</a></p>
+        </div>
+
+        <!-- Bagian Dashboard Sederhana -->
+        <div id="dashboard-section" style="display: none;">
+            <h2>Selamat Datang!</h2>
+            <p id="welcome-text"></p>
+            <button onclick="logout()" style="background-color: #dc3545;">Logout</button>
+        </div>
+    </div>
+
+    <!-- Memanggil file logika kita -->
+    <script src="app.js"></script>
+</body>
+</html>
