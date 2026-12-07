@@ -3,41 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SALESPROXX V.1 - Login</title>
+    <title>SALESPROXX V.1</title>
     <link rel="stylesheet" href="style.css">
     <!-- Memanggil library Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
-    <div class="login-container">
-        <h1>SALESPROXX V.1</h1>
-        <p class="subtitle">Integrated Sales Management System</p>
+    <!-- ============================== -->
+    <!-- 1. TAMPILAN LOGIN & DAFTAR      -->
+    <!-- ============================== -->
+    <div class="login-wrapper" id="auth-wrapper">
+        <div class="login-container">
+            <h1>SALESPROXX V.1</h1>
+            <p class="subtitle">Integrated Sales Management System</p>
 
-        <!-- Bagian Login -->
-        <div id="auth-section">
-            <h2>Login</h2>
-            <input type="email" id="email" placeholder="Email">
-            <input type="password" id="password" placeholder="Password">
-            <button onclick="login()">Masuk</button>
-            <p class="text-small">Belum punya akun? <a href="#" onclick="toggleRegister()">Daftar di sini</a></p>
+            <!-- Bagian Login -->
+            <div id="auth-section">
+                <h2>Login</h2>
+                <input type="email" id="email" placeholder="Email">
+                <input type="password" id="password" placeholder="Password">
+                <button onclick="login()">Masuk</button>
+                <p class="text-small">Belum punya akun? <a href="#" onclick="toggleRegister()">Daftar di sini</a></p>
+            </div>
+
+            <!-- Bagian Daftar -->
+            <div id="register-section" style="display: none;">
+                <h2>Daftar Akun Baru</h2>
+                <input type="text" id="fullname" placeholder="Nama Lengkap">
+                <input type="email" id="reg-email" placeholder="Email">
+                <input type="password" id="reg-password" placeholder="Password">
+                <button onclick="register()">Daftar</button>
+                <p class="text-small">Sudah punya akun? <a href="#" onclick="toggleRegister()">Login di sini</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- 2. TAMPILAN APLIKASI UTAMA     -->
+    <!-- ============================== -->
+    <div id="app-layout" style="display: none;">
+        
+        <!-- Sidebar Kiri -->
+        <div class="sidebar">
+            <h2>SALESPROXX</h2>
+            <a class="menu-item active">Dashboard</a>
+            <a class="menu-item">Data Sales</a>
+            <a class="menu-item">Data Customer</a>
+            <a class="menu-item">Target & Omzet</a>
+            <a class="menu-item">Komisi</a>
+            <a class="menu-item">Pengaturan</a>
         </div>
 
-        <!-- Bagian Daftar (Tersembunyi awalnya) -->
-        <div id="register-section" style="display: none;">
-            <h2>Daftar Akun Baru</h2>
-            <input type="text" id="fullname" placeholder="Nama Lengkap">
-            <input type="email" id="reg-email" placeholder="Email">
-            <input type="password" id="reg-password" placeholder="Password">
-            <button onclick="register()">Daftar</button>
-            <p class="text-small">Sudah punya akun? <a href="#" onclick="toggleRegister()">Login di sini</a></p>
-        </div>
+        <!-- Area Kanan (Header & Konten) -->
+        <div class="main-content">
+            <!-- Header Atas -->
+            <div class="top-header">
+                <div class="user-info" id="header-name">Memuat...</div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
 
-        <!-- Bagian Dashboard Sederhana -->
-        <div id="dashboard-section" style="display: none;">
-            <h2>Selamat Datang!</h2>
-            <p id="welcome-text"></p>
-            <button onclick="logout()" style="background-color: #dc3545;">Logout</button>
+            <!-- Isi Konten -->
+            <div class="content-area">
+                <div class="card">
+                    <h2>Selamat Datang di SALESPROXX!</h2>
+                    <p>Halo, <span id="welcome-text"></span>. Ini adalah area dashboard Anda. Fitur-fitur akan segera muncul di sini.</p>
+                </div>
+            </div>
         </div>
     </div>
 
